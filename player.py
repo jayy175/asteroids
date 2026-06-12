@@ -2,6 +2,12 @@ import pygame
 from constants import *
 from circleshape import *
 from main import *
+
+# my_group = pygame.sprite.Group()
+# Player.containers = (group_a, group_b)
+
+
+
 class Player(CircleShape):
     def __init__(self, x, y):
         super().__init__(x, y, PLAYER_RADIUS)
