@@ -1,7 +1,7 @@
 import pygame
 from constants import *
 from logger import log_state
-from player import Player
+from player import *
 
 
 def main():
@@ -17,6 +17,7 @@ def main():
                 return
         screen.fill("black")
         player.draw(screen)
+        player.update(dt)
         pygame.display.flip()
         dt = clock.tick(60) / 1000
 #        print(dt)
