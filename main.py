@@ -40,7 +40,7 @@ def main():
                 if s.collides_with(asteroid):
                     log_event("asteroid_shot")
                     s.kill()
-                    asteroid.kill()
+                    asteroid.split()
         screen.fill("black")
         updatable.update(dt)
         for d in drawable:
