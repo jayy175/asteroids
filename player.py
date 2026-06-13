@@ -2,6 +2,7 @@ import pygame
 from constants import *
 from circleshape import *
 from main import *
+from shot import *
 
 # my_group = pygame.sprite.Group()
 # Player.containers = (group_a, group_b)
@@ -35,11 +36,25 @@ class Player(CircleShape):
             self.move(dt)
         if keys[pygame.K_s]:
             self.move(-dt)
+        if keys[pygame.K_SPACE]:
+            self.shoot()
     
     def move(self, dt: float) -> None:
         unit_vector = pygame.Vector2(0, 1)
         rotated_vector = unit_vector.rotate(self.rotation)
         rotated_with_speed_vector = rotated_vector * PLAYER_SPEED * dt
         self.position += rotated_with_speed_vector
+
+    def shoot(self):
+        shot = Shot(self.position.x, self.position.y)
+        shot.velocity = pygame.Vector2(0, 1).rotate(self.rotation) * PLAYER_SHOOT_SPEED
+
+#        shot.pygame.Vector2(0, 1)
+#        shot.rotate(self.rotation)
+#        shot.velocity *= PLAYER_SHOOT_SPEED
+
+        
+
+
 
 
